@@ -21,12 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check shell syntax
-        run: bash -n build-emberdeck.sh
-      - name: Verify dangerous defaults are absent
+      - name: Validate Emberdeck build safety and configuration
         run: |
-          ! grep -F 'fake' build-emberdeck.sh
-          ! grep -E 'OKD_VERSION:-.*latest|coreos-installer:release([[:space:]]|$)' build-emberdeck.sh
-          grep -F 'PULL_SECRET_FILE' build-emberdeck.sh
-          grep -F 'sha256sum --check' build-emberdeck.sh
-          grep -F '@sha256:' build-emberdeck.sh
+          chmod +x scripts/test-emberdeck-inputs.sh
+          bash scripts/test-emberdeck-inputs.sh
+
