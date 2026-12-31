@@ -1,0 +1,32 @@
+name: Validate Emberdeck LightKube helper
+
+on:
+  pull_request:
+    paths:
+      - "lightkube/**"
+      - ".github/workflows/lightkube-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "lightkube/**"
+      - ".github/workflows/lightkube-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install LightKube
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r lightkube/requirements.txt
+      - name: Validate helper syntax and CLI
+        run: |
+          python -m compileall -q lightkube/cluster_inventory.py
+          python lightkube/cluster_inventory.py --help
