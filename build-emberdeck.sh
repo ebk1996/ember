@@ -14,8 +14,7 @@ set -euo pipefail
 : "${COREOS_INSTALLER_IMAGE:?Set a CoreOS installer image pinned by @sha256 digest}"
 
 [[ "$INSTALL_DISK" == /dev/* ]] || { echo "INSTALL_DISK must be an explicit /dev/... target path." >&2; exit 2; }
-[[ -b "$INSTALL_DISK" ]] || { echo "Warning: $INSTALL_DISK is not a block device on this build host; it must exist on the target host when installing." >&2; }
-[[ "$OKD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-okd-[0-9]+-[0-9a-f]+$ ]] || {
+[[ "$OKD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[A-Za-z0-9._-]*okd[A-Za-z0-9._-]*$ ]] || {
   echo "OKD_VERSION must be an explicit OKD release tag (no latest lookup)." >&2; exit 2;
 }
 [[ "$COREOS_INSTALLER_IMAGE" =~ @sha256:[0-9a-f]{64}$ ]] || {
